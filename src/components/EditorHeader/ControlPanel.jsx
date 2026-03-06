@@ -109,6 +109,7 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
     addTable,
     updateTable,
     deleteField,
+    deleteAllFields,
     deleteTable,
     updateField,
     setRelationships,
@@ -246,6 +247,12 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
           updatedIndices.splice(a.data.id, 0, a.data);
           updateTable(a.tid, {
             indices: updatedIndices.map((t, i) => ({ ...t, id: i })),
+          });
+        } else if (a.component === "fields_clear") {
+          setRelationships((prev) => [...prev, ...a.data.relationship]);
+          updateTable(a.tid, {
+            fields: a.data.previousFields,
+            indices: a.data.previousIndices,
           });
         } else if (a.component === "self") {
           updateTable(a.tid, a.undo);
@@ -428,6 +435,8 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
               .filter((e) => e.id !== a.data.id)
               .map((t, i) => ({ ...t, id: i })),
           });
+        } else if (a.component === "fields_clear") {
+          deleteAllFields(a.tid, false);
         } else if (a.component === "self") {
           updateTable(a.tid, a.redo, false);
         }

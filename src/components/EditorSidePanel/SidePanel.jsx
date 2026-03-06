@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import RelationshipsTab from "./RelationshipsTab/RelationshipsTab";
 import TypesTab from "./TypesTab/TypesTab";
 import Issues from "./Issues";
+import StatsBox from "./StatsBox";
 import AreasTab from "./AreasTab/AreasTab";
 import NotesTab from "./NotesTab/NotesTab";
 import TablesTab from "./TablesTab/TablesTab";
@@ -100,7 +101,11 @@ export default function SidePanel({ width, resize, setResize }) {
           {layout.dbmlEditor ? (
             <DBMLEditor />
           ) : (
-            <Tabs
+            <>
+              <div className="px-2 pt-2 border-b border-color">
+                <StatsBox />
+              </div>
+              <Tabs
               type="card"
               activeKey={selectedElement.currentTab}
               lazyRender
@@ -133,7 +138,8 @@ export default function SidePanel({ width, resize, setResize }) {
                     <div className="p-2">{tab.component}</div>
                   </TabPane>
                 ))}
-            </Tabs>
+              </Tabs>
+            </>
           )}
         </div>
         {layout.issues && (
